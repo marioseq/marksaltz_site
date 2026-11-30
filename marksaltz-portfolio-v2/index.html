@@ -15,7 +15,7 @@
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%23121516'/%3E%3Crect x='10' y='12' width='26' height='36' fill='%237eb5b4' opacity='.85'/%3E%3Crect x='28' y='16' width='26' height='36' fill='%23eae6de' opacity='.9'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="preload" as="image" imagesrcset="assets/img/03-480.webp 480w, assets/img/03-760.webp 760w, assets/img/03.webp 894w" imagesizes="100vw" fetchpriority="high">
+<link rel="preload" as="image" imagesrcset="assets/img/slider/01-480.webp 480w, assets/img/slider/01-760.webp 760w, assets/img/slider/01.webp 871w" imagesizes="(max-width:800px) 100vw, 62vw" fetchpriority="high">
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Source+Sans+3:ital,wght@0,300;0,400;1,300;1,400&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 <noscript><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Source+Sans+3:ital,wght@0,300;0,400;1,300;1,400&display=swap" rel="stylesheet"></noscript>
 <style>
@@ -130,7 +130,6 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 .nav-links a.nav-cta:hover{background:var(--accent-hover);color:#0d1011}
 @media(max-width:640px){
   .topbar{padding:12px 16px}
-  .nav-links a.hide-sm{display:none}
 }
 
 .btn{
@@ -152,179 +151,6 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
   }
 }
 
-.hero{position:relative;z-index:1;height:1100vh}
-.hero-stage{
-  position:sticky;top:0;height:100vh;height:100svh;width:100%;overflow:hidden;
-  background:#0f1213;
-}
-.hero-paintings{position:absolute;inset:0;pointer-events:none}
-.hero-layer{
-  position:absolute;inset:0;margin:0;opacity:0;pointer-events:none;color:inherit;text-decoration:none;
-  will-change:transform,opacity;transform-origin:center center;
-}
-.hero-layer img{width:100%;height:100%;object-fit:cover;display:block}
-.hero-layer[data-layer="0"]{opacity:1}
-
-.scrim{
-  position:absolute;inset:0;pointer-events:none;z-index:2;
-  background:
-    radial-gradient(ellipse 118% 92% at 54% 44%,rgba(12,15,16,.12) 25%,rgba(12,15,16,.74) 100%),
-    linear-gradient(180deg,rgba(12,15,16,.48) 0%,rgba(12,15,16,.08) 28%,rgba(12,15,16,.24) 64%,rgba(12,15,16,.84) 100%);
-}
-.hero-bands{position:absolute;inset:0;z-index:3;pointer-events:none}
-.band{
-  position:absolute;inset:0;display:flex;align-items:flex-end;
-  padding:88px clamp(20px,6vw,88px) clamp(44px,8vh,84px);
-  opacity:0;pointer-events:none;text-shadow:var(--tshadow);
-}
-.band.is-active{pointer-events:none}
-.band .band-actions{pointer-events:auto}
-.band-work-link{display:inline-flex;align-items:center;margin-top:14px;padding:7px 0;color:var(--accent);font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;text-decoration:none;border-bottom:1px solid rgba(126,181,180,.42);pointer-events:auto}
-.band::before{
-  content:"";position:absolute;inset:-4%;pointer-events:none;z-index:-1;
-  opacity:calc(.28 + .72 * var(--k,1));
-  background:radial-gradient(ellipse 76% 64% at 24% 80%,rgba(8,10,11,.76) 0%,rgba(8,10,11,.54) 48%,rgba(8,10,11,0) 78%);
-}
-.band-inner{position:relative;max-width:740px;display:flex;flex-direction:column;align-items:flex-start}
-.chip{
-  display:inline-flex;align-items:center;gap:8px;width:max-content;
-  font-family:var(--mono);font-size:12px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;
-  color:var(--text-primary);padding:6px 13px;margin:0 0 14px;
-  background:rgba(14,17,18,.68);border:1px solid rgba(126,181,180,.36);
-  border-radius:999px;backdrop-filter:blur(10px);text-shadow:0 1px 3px rgba(8,10,11,.9);
-}
-.band h1,.band h2.band-title,.static-hero-block h1{
-  font-family:var(--display);font-weight:300;
-  font-size:clamp(36px,5.6vw,72px);line-height:1.08;letter-spacing:.1em;
-  text-transform:uppercase;margin:0 0 12px;max-width:18ch;
-}
-.band .band-dims,.static-hero-block .band-dims{
-  font-family:var(--display);font-weight:300;
-  font-size:clamp(13px,1.2vw,16px);line-height:1.3;letter-spacing:.14em;
-  text-transform:uppercase;color:var(--text-primary);opacity:.92;margin:0;
-}
-.band .band-sub{
-  font-size:clamp(16px,1.6vw,19px);line-height:1.5;
-  color:var(--text-primary);opacity:.92;max-width:44ch;margin:0;
-}
-.band-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
-.band .btn,.static-hero-block .btn{text-shadow:none}
-
-.split-text{position:relative;display:inline-block}
-.band .w,.band .c{display:inline-block;will-change:transform,opacity}
-.band .sp{display:inline-block;width:.26em}
-
-.anim-rise .w{
-  --kc:clamp(0,(var(--k,0) - var(--th,0)) * 2.7,1);
-  opacity:var(--kc);
-  transform:translate3d(0,calc((1 - var(--kc)) * 22px),0);
-}
-.anim-rise .band-sub,.anim-rise .band-dims{
-  --ks:clamp(0,(var(--k,0) - .46) * 2.5,1);
-  opacity:calc(.92 * var(--ks));
-  transform:translate3d(0,calc((1 - var(--ks)) * 12px),0);
-}
-.anim-rise .band-actions{
-  --kb:clamp(0,(var(--k,0) - .62) * 3.0,1);
-  opacity:var(--kb);
-  transform:translate3d(0,calc((1 - var(--kb)) * 12px),0);
-}
-.anim-snap .c{
-  --kc:clamp(0,(var(--k,0) - var(--th,0)) * 2.8,1);
-  opacity:var(--kc);
-  transform:translate3d(calc((1 - var(--kc)) * var(--jx,18px)),0,0);
-}
-.anim-snap .band-sub,.anim-snap .band-dims{
-  --ks:clamp(0,(var(--k,0) - .50) * 2.5,1);
-  opacity:calc(.92 * var(--ks));
-  transform:translate3d(calc((1 - var(--ks)) * 14px),0,0);
-}
-.blur-wrap{position:relative;display:block}
-.blur-soft{
-  position:absolute;inset:0;filter:blur(9px);pointer-events:none;
-  opacity:calc((1 - clamp(0,var(--k,0) * 1.35,1)) * .75);
-}
-.blur-sharp{
-  position:relative;
-  opacity:clamp(0,(var(--k,0) - .06) * 1.4,1);
-  transform:scale(calc(.97 + .03 * clamp(0,var(--k,0) * 1.25,1)));
-}
-.anim-blur .band-sub,.anim-blur .band-dims{
-  --ks:clamp(0,(var(--k,0) - .42) * 2.4,1);
-  opacity:calc(.92 * var(--ks));
-}
-.scroll-cue{
-  position:absolute;right:clamp(20px,5vw,64px);bottom:clamp(28px,6vh,48px);z-index:4;
-  display:flex;align-items:center;gap:10px;
-  font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;
-  color:var(--text-primary);padding:8px 14px;border-radius:999px;
-  background:rgba(14,17,18,.68);border:1px solid rgba(234,230,222,.22);
-  backdrop-filter:blur(8px);transition:opacity .35s ease;
-}
-.scroll-cue svg{width:14px;height:14px;animation:cueBob 2.2s ease-in-out infinite}
-@keyframes cueBob{0%,100%{transform:translateY(0)}50%{transform:translateY(3px)}}
-
-.hero-spine{
-  position:absolute;right:clamp(16px,2.5vw,32px);top:50%;transform:translateY(-50%);
-  z-index:5;display:flex;flex-direction:column;align-items:flex-end;gap:10px;
-}
-.spine-track{
-  display:flex;flex-direction:column;gap:4px;padding:6px 4px;border-radius:999px;
-  background:rgba(14,17,18,.58);border:1px solid rgba(234,230,222,.16);backdrop-filter:blur(8px);
-}
-.spine-dot{
-  position:relative;width:24px;height:24px;padding:0;border:0;border-radius:50%;
-  background:transparent;cursor:pointer;display:flex;align-items:center;justify-content:center;
-}
-.spine-dot::after{
-  content:"";width:9px;height:9px;border-radius:50%;border:1px solid var(--border-ui);
-  background:transparent;transition:background .25s ease,transform .25s ease,border-color .25s ease;
-}
-.spine-dot.active::after{background:var(--accent);border-color:var(--accent);transform:scale(1.25)}
-.spine-readout{
-  font-family:var(--mono);font-size:11px;color:var(--text-secondary);
-  background:rgba(14,17,18,.68);padding:4px 9px;border-radius:6px;
-  border:1px solid rgba(234,230,222,.14);white-space:nowrap;
-}
-@media(max-width:960px){.hero-spine{display:none}}
-
-.static-hero-block{display:none}
-.hero.is-static{height:auto;min-height:86svh}
-.hero.is-static .hero-stage{position:relative;height:auto;min-height:86svh;display:flex;align-items:flex-end}
-.hero.is-static .hero-layer{display:none}
-.hero.is-static .hero-layer[data-layer="0"]{display:block;opacity:1;transform:none;pointer-events:auto}
-.hero.is-static .hero-bands,.hero.is-static .hero-spine,.hero.is-static .scroll-cue{display:none}
-.hero.is-static .static-hero-block{
-  pointer-events:none;
-  display:flex;flex-direction:column;align-items:flex-start;position:relative;z-index:4;width:100%;
-  padding:120px clamp(20px,6vw,72px) 56px;text-shadow:var(--tshadow);
-}
-.hero.is-static .static-hero-block::before{
-  content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
-  background:radial-gradient(ellipse 85% 75% at 28% 72%,rgba(8,10,11,.82) 0%,rgba(8,10,11,.56) 54%,rgba(8,10,11,0) 85%);
-}
-.hero.is-static .static-hero-block h1{
-  font-family:var(--display);font-weight:300;
-  font-size:clamp(36px,8vw,64px);line-height:1.08;letter-spacing:.1em;text-transform:uppercase;margin:0 0 12px;max-width:18ch;
-}
-.hero.is-static .static-hero-block a,.hero.is-static .static-hero-block button{pointer-events:auto}
-.static-hero-block .chip{max-width:100%}
-@media(max-width:480px){.chip{font-size:10.5px;letter-spacing:.05em;border-radius:10px}}
-.hero.is-static .static-hero-block p.band-sub{
-  font-size:17px;line-height:1.5;max-width:44ch;margin:0;color:var(--text-primary);
-}
-@media(prefers-reduced-motion:reduce),(max-width:768px),(pointer:coarse){
-  .hero{height:auto;min-height:86svh}
-  .hero-stage{position:relative;height:auto;min-height:86svh;display:flex;align-items:flex-end}
-  .hero-layer{display:none}
-  .hero-layer[data-layer="0"]{display:block;opacity:1;transform:none;pointer-events:auto}
-  .hero-bands,.hero-spine,.scroll-cue{display:none}
-  .static-hero-block{pointer-events:none;display:flex;flex-direction:column;align-items:flex-start;position:relative;z-index:4;width:100%;padding:120px clamp(20px,6vw,72px) 56px;text-shadow:var(--tshadow)}
-  .static-hero-block::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(ellipse 85% 75% at 28% 72%,rgba(8,10,11,.82) 0%,rgba(8,10,11,.56) 54%,rgba(8,10,11,0) 85%)}
-  .static-hero-block a,.static-hero-block button{pointer-events:auto}
-  .static-hero-block h1{font-family:var(--display);font-weight:300;font-size:clamp(36px,8vw,64px);line-height:1.08;letter-spacing:.1em;text-transform:uppercase;margin:0 0 12px;max-width:18ch}
-  .static-hero-block p.band-sub{font-size:17px;line-height:1.5;max-width:44ch;margin:0;color:var(--text-primary)}
-}
 
 main{position:relative;z-index:2;background:var(--canvas)}
 .wrap{max-width:1240px;margin:0 auto;padding:0 clamp(18px,4vw,48px)}
@@ -360,26 +186,6 @@ main{position:relative;z-index:2;background:var(--canvas)}
 @media(prefers-reduced-motion:reduce){
   [data-reveal]{opacity:1;transform:none;transition:none}
 }
-
-.stmt-grid{display:grid;grid-template-columns:1fr;gap:36px;align-items:start}
-@media(min-width:860px){
-  .stmt-grid{grid-template-columns:320px 1fr;gap:clamp(40px,6vw,88px)}
-  .stmt-rail{position:sticky;top:96px}
-}
-.facts{list-style:none;margin:24px 0 0;padding:0}
-.facts li{padding:13px 0;border-top:1px solid var(--hairline);display:flex;flex-direction:column;gap:3px}
-.facts li:last-child{border-bottom:1px solid var(--hairline)}
-.facts b{
-  font-family:var(--mono);font-size:11px;font-weight:500;
-  letter-spacing:.1em;text-transform:uppercase;color:var(--text-secondary);
-}
-.facts span{font-size:15px;color:var(--text-primary)}
-.stmt-prose p{
-  font-family:var(--body);font-weight:300;
-  font-size:clamp(17px,1.5vw,20px);line-height:1.45;letter-spacing:.01em;
-  color:var(--text-primary);max-width:44ch;margin:0 0 24px;
-}
-.stmt-prose p:last-child{margin-bottom:0}
 
 .works-head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:24px;margin-bottom:28px}
 .works-controls{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
@@ -552,6 +358,268 @@ body.lb-open{overflow:hidden}
   .lb-prev{left:calc(50% - 54px)}
   .lb-next{right:calc(50% - 54px)}
 }
+
+/* Home: light gallery view, statement left, image sized by aspect */
+.home{
+  --home-bg:#f8f6f1;
+  --home-text:#1c1d1c;
+  --home-muted:#5c5e5a;
+  --home-line:rgba(28,29,28,.12);
+  position:relative;z-index:1;
+  min-height:100vh;min-height:100svh;
+  display:flex;flex-direction:column;
+  background:var(--home-bg);
+  color:var(--home-text);
+  overflow:visible;
+}
+.home-stage{
+  flex:1;min-height:0;
+  display:grid;
+  grid-template-columns:minmax(240px,0.7fr) minmax(0,1.3fr);
+  grid-template-areas:"stmt slider";
+  gap:clamp(16px,2.6vw,40px);
+  align-items:start;
+  padding:72px clamp(20px,4vw,48px) 16px;
+}
+.home-statement{grid-area:stmt}
+.home-slider{grid-area:slider}
+.home-slider{
+  position:relative;
+  display:flex;flex-direction:column;
+  min-width:0;
+  background:transparent;
+}
+.slide-viewport{
+  position:relative;
+  width:100%;
+  transition:height 1.2s ease;
+}
+.slide{
+  position:absolute;
+  left:0;right:0;top:0;
+  width:100%;
+  opacity:0;
+  pointer-events:none;
+  transition:opacity 1.2s ease;
+}
+.slide.is-active{
+  position:relative;
+  opacity:1;
+  pointer-events:auto;
+  z-index:1;
+}
+.slide-stack{display:block;width:100%}
+.slide-frame{
+  width:100%;
+  margin:0;
+}
+.slide-frame a,
+.slide-frame picture{
+  display:block;
+  width:100%;
+}
+.slide-frame img{
+  display:block;
+  width:100%;
+  height:auto;
+  object-fit:contain;
+  object-position:top left;
+}
+.slide-cap{
+  box-sizing:border-box;
+  min-height:5.8em;
+  padding:12px 0 6px;
+  margin:0;
+  color:var(--home-muted);
+  font-family:var(--body);
+  font-size:12px;
+  font-weight:300;
+  line-height:1.4;
+  letter-spacing:.01em;
+  text-align:left;
+  text-shadow:none;
+}
+.slide-cap p{margin:0;}
+.slide-cap .cap-title{font-style:italic;color:var(--home-text);}
+.slide-cap .cap-ph{
+  font-style:normal;
+  color:#4f524e;
+}
+.slider-controls{
+  flex:none;
+  display:flex;align-items:center;justify-content:flex-start;gap:14px;
+  padding:4px 0 8px;
+}
+.slide-btn{
+  appearance:none;background:transparent;border:0;padding:8px;
+  color:var(--home-muted);cursor:pointer;
+  display:inline-flex;align-items:center;justify-content:center;
+  min-width:44px;min-height:44px;
+}
+.slide-btn:hover{color:var(--home-text)}
+.slide-btn svg{width:16px;height:16px}
+.slide-dots{display:flex;align-items:center;gap:8px}
+.slide-dot{
+  appearance:none;border:0;padding:0;cursor:pointer;
+  width:24px;height:24px;
+  background:transparent;position:relative;
+}
+.slide-dot::after{
+  content:"";position:absolute;left:50%;top:50%;
+  width:8px;height:8px;margin:-4px 0 0 -4px;
+  border-radius:50%;
+  background:transparent;
+  border:1px solid rgba(28,29,28,.4);
+}
+.slide-dot[aria-current="true"]::after{
+  background:var(--accent);
+  border-color:var(--accent);
+}
+.home-statement{
+  position:sticky;
+  top:72px;
+  scroll-margin-top:80px;
+  min-width:0;
+  max-height:calc(100svh - 88px);
+  overflow:auto;
+  padding:4px 0 8px;
+  color:var(--home-text);
+  font-family:var(--body);
+  font-size:clamp(12.5px,1.05vw,15px);
+  font-weight:300;
+  line-height:1.5;
+  -webkit-overflow-scrolling:touch;
+}
+.home-statement.is-scrollable{
+  mask-image:linear-gradient(180deg,#000 0%,#000 calc(100% - 28px),transparent 100%);
+  -webkit-mask-image:linear-gradient(180deg,#000 0%,#000 calc(100% - 28px),transparent 100%);
+}
+.home-statement.is-scrollable.at-end{
+  mask-image:none;
+  -webkit-mask-image:none;
+}
+.home-stmt-kicker{
+  margin:0 0 12px;
+  font-family:var(--mono);
+  font-size:11px;font-weight:500;
+  letter-spacing:.12em;text-transform:uppercase;
+  color:#246665;
+}
+.home-statement p{margin:0 0 0.75em}
+.home-statement p:last-child{margin-bottom:0}
+@media(prefers-reduced-motion:reduce){
+  .slide{transition:none}
+  .slide-viewport{transition:none}
+}
+@media(max-width:800px){
+  .home-stage{
+    grid-template-columns:1fr;
+    grid-template-areas:"slider" "stmt";
+    gap:4px;
+    padding:88px 0 24px;
+  }
+  .slide-cap{min-height:5.2em;padding:10px 16px 2px;font-size:11px}
+  .slider-controls{padding:0 8px 8px 8px}
+  .home-statement{
+    position:static;
+    top:auto;
+    max-height:none;
+    overflow:visible;
+    padding:8px 16px 28px;
+    font-size:13px;line-height:1.5;
+  }
+  .home-statement.is-scrollable,
+  .home-statement.is-scrollable.at-end{
+    mask-image:none;
+    -webkit-mask-image:none;
+  }
+}
+
+/* Light nav over the home; dark nav after crossing into Works and below */
+.topbar.is-light{
+  background:rgba(248,246,241,.94);
+  border-bottom-color:var(--home-line, rgba(28,29,28,.12));
+  backdrop-filter:blur(10px);
+}
+.topbar.is-light.scrolled{
+  background:rgba(248,246,241,.96);
+}
+.topbar.is-light .brand-link,
+.topbar.is-light .nav-links a{
+  color:#1c1d1c;
+}
+.topbar.is-light .nav-toggle{color:#1c1d1c;}
+.topbar.is-light .nav-links a:hover{color:#3f7f7e}
+.topbar.is-light .nav-links a.nav-cta{
+  color:#0d1011;
+  background:var(--accent);
+}
+.topbar.is-light .nav-links a.nav-cta:hover{
+  background:var(--accent-hover);color:#0d1011;
+}
+.topbar.is-light .brand-mark rect:nth-child(2){
+  stroke:#1c1d1c;
+}
+.topbar:not(.is-light){
+  background:rgba(18,21,22,.94);
+  border-bottom-color:var(--hairline);
+}
+.topbar.is-light.nav-open{background:rgba(248,246,241,.98)}
+.topbar:not(.is-light).nav-open{background:rgba(18,21,22,.97)}
+
+
+
+/* Threshold from the light home into the dark site */
+.home-bridge{
+  position:relative;z-index:1;
+  background:linear-gradient(180deg,#f8f6f1 0%,#f8f6f1 22%,#1a1e20 72%,#121516 100%);
+  padding:36px 0 28px;
+}
+.home-bridge .svg-divider path,
+.home-bridge .svg-divider polygon{
+  stroke:#3f7f7e;
+  opacity:.7;
+}
+
+/* Mobile nav */
+.nav-toggle{
+  display:none;
+  appearance:none;border:0;background:transparent;cursor:pointer;
+  font-family:var(--mono);font-size:12px;font-weight:500;
+  letter-spacing:.1em;text-transform:uppercase;
+  color:inherit;padding:8px 4px 8px 10px;
+  min-height:44px;min-width:44px;
+  align-items:center;gap:8px;
+}
+.nav-toggle-bars{
+  display:block;width:16px;height:10px;position:relative;
+  background:linear-gradient(currentColor,currentColor) center/16px 1.5px no-repeat;
+}
+.nav-toggle-bars::before,
+.nav-toggle-bars::after{
+  content:"";position:absolute;left:0;right:0;height:1.5px;background:currentColor;
+}
+.nav-toggle-bars::before{top:1px}
+.nav-toggle-bars::after{bottom:1px}
+.topbar.nav-open .nav-toggle-bars{background:none}
+.topbar.nav-open .nav-toggle-bars::before{top:4px;transform:rotate(45deg)}
+.topbar.nav-open .nav-toggle-bars::after{bottom:4px;transform:rotate(-45deg)}
+@media(max-width:640px){
+  .nav-toggle{display:inline-flex}
+  .topbar{flex-wrap:wrap}
+  .nav-links{
+    display:none;
+    flex-basis:100%;
+    flex-direction:column;
+    align-items:stretch;
+    gap:2px;
+    padding:6px 0 10px;
+  }
+  .topbar.nav-open .nav-links{display:flex}
+  .nav-links a{padding:10px 4px;letter-spacing:.08em}
+  .nav-links a.nav-cta{align-self:flex-start;margin-top:6px}
+}
+
 </style>
 </head>
 <body>
@@ -562,7 +630,7 @@ body.lb-open{overflow:hidden}
   <div class="ambient-weave"></div>
 </div>
 
-<header class="topbar" id="topbar">
+<header class="topbar is-light" id="topbar">
   <a class="brand-link" href="#top">
     <svg class="brand-mark" viewBox="0 0 24 24" aria-hidden="true">
       <rect x="2" y="3" width="11" height="15" fill="none" stroke="#7eb5b4" stroke-width="1.5"/>
@@ -570,149 +638,172 @@ body.lb-open{overflow:hidden}
     </svg>
     <span>Mark Saltz</span>
   </a>
-  <nav class="nav-links" aria-label="Primary">
-    <a href="#statement" class="hide-sm">Statement</a>
+  <button type="button" class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="siteNav" aria-label="Open menu">
+    <span class="nav-toggle-bars" aria-hidden="true"></span>
+    Menu
+  </button>
+  <nav class="nav-links" id="siteNav" aria-label="Primary">
+    <a href="#statement">Statement</a>
     <a href="#works">Works</a>
-    <a href="#catalog" class="hide-sm">Catalog</a>
+    <a href="#catalog">Catalog</a>
     <a href="#resume">Resume</a>
     <a href="#contact" class="nav-cta">Studio Visit</a>
   </nav>
 </header>
 
-<section class="hero" id="top" aria-label="Featured works">
-  <div class="hero-stage" id="heroStage">
-    <div class="hero-paintings">
-      <a class="hero-layer" data-layer="0" href="#work-03" aria-label="View Untitled, 2022, MS148 in Selected Works" tabindex="0" aria-hidden="false">
-        <picture>
-          <source type="image/webp" srcset="assets/img/03-480.webp 480w, assets/img/03-760.webp 760w, assets/img/03.webp 894w" sizes="100vw">
-          <img src="assets/img/03-760.jpg" srcset="assets/img/03-480.jpg 480w, assets/img/03-760.jpg 760w, assets/img/03.jpg 894w" sizes="100vw" width="894" height="1050" alt="" fetchpriority="high" decoding="sync">
-        </picture>
-      </a>
-      <a class="hero-layer" data-layer="1" href="#work-09" aria-label="View Untitled, 2017, MS097 in Selected Works" tabindex="-1" aria-hidden="true">
-        <picture>
-          <source type="image/webp" data-srcset="assets/img/09.webp">
-          <img data-src="assets/img/09.jpg" width="687" height="769" alt="" decoding="async">
-        </picture>
-      </a>
-      <a class="hero-layer" data-layer="2" href="#work-07" aria-label="View Untitled, 2005 in Selected Works" tabindex="-1" aria-hidden="true">
-        <picture>
-          <source type="image/webp" data-srcset="assets/img/07.webp">
-          <img data-src="assets/img/07.jpg" width="1050" height="712" alt="" decoding="async">
-        </picture>
-      </a>
-      <a class="hero-layer" data-layer="3" href="#work-02" aria-label="View Untitled, 2022, MS146 in Selected Works" tabindex="-1" aria-hidden="true">
-        <picture>
-          <source type="image/webp" data-srcset="assets/img/02.webp">
-          <img data-src="assets/img/02.jpg" width="1050" height="915" alt="" decoding="async">
-        </picture>
-      </a>
-    </div>
-
-    <div class="scrim" aria-hidden="true"></div>
-
-    <div class="hero-bands" id="heroBands">
-      <div class="band anim-rise is-active" data-band="0" data-a="0.00" data-b="0.23">
-        <div class="band-inner">
-          <p class="chip">Mark Saltz</p>
-          <h1 class="split-text" data-split="words">MS148, 2022</h1>
-          <p class="band-dims">57 × 49 in</p>
-          <a class="band-work-link" href="#work-03">View painting in Works ↓</a>
-        </div>
-      </div>
-
-      <div class="band anim-snap" data-band="1" data-a="0.24" data-b="0.47">
-        <div class="band-inner">
-          <p class="chip">Mark Saltz</p>
-          <h2 class="band-title split-text" data-split="chars">MS097, 2017</h2>
-          <p class="band-dims">63 × 75 in</p>
-          <a class="band-work-link" href="#work-09">View painting in Works ↓</a>
-        </div>
-      </div>
-
-      <div class="band anim-blur" data-band="2" data-a="0.49" data-b="0.72">
-        <div class="band-inner">
-          <p class="chip">Mark Saltz</p>
-          <h2 class="band-title blur-wrap">
-            <span class="blur-soft" aria-hidden="true">Untitled, 2005</span>
-            <span class="blur-sharp">Untitled, 2005</span>
-          </h2>
-          <p class="band-dims">44 × 62 in</p>
-          <a class="band-work-link" href="#work-07">View painting in Works ↓</a>
-        </div>
-      </div>
-
-      <div class="band anim-rise" data-band="3" data-a="0.74" data-b="1.00">
-        <div class="band-inner">
-          <p class="chip">Mark Saltz</p>
-          <h2 class="band-title split-text" data-split="words">MS146, 2022</h2>
-          <a class="band-work-link" href="#work-02">View painting in Works ↓</a>
-        </div>
-      </div>
-    </div>
-
-    <div class="static-hero-block" id="staticHero">
-      <p class="chip">Mark Saltz</p>
-      <h1>MS148, 2022</h1>
-      <p class="band-dims">57 × 49 in</p>
-    </div>
-
-    <div class="scroll-cue" id="scrollCue" aria-hidden="true">
-      <span>Scroll to enter</span>
-      <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5">
-        <path d="M8 3v10M4 9l4 4 4-4"/>
-      </svg>
-    </div>
-
-    <aside class="hero-spine" aria-label="Hero chapters">
-      <div class="spine-track">
-        <button type="button" class="spine-dot active" data-jump="0.06" aria-label="Slide 1: MS148, 2022"></button>
-        <button type="button" class="spine-dot" data-jump="0.35" aria-label="Slide 2: MS097, 2017"></button>
-        <button type="button" class="spine-dot" data-jump="0.60" aria-label="Slide 3: Untitled, 2005"></button>
-        <button type="button" class="spine-dot" data-jump="0.90" aria-label="Slide 4: MS146, 2022"></button>
-      </div>
-      <div class="spine-readout" id="spineReadout" aria-hidden="true">01 / 04 · MS148</div>
+<section class="home" id="top" aria-label="Featured works and artist statement">
+  <h1 class="sr-only">Mark Saltz</h1>
+  <div class="home-stage">
+    <aside class="home-statement" id="statement" aria-label="Artist statement">
+      <p class="home-stmt-kicker">Artist Statement</p>
+        <p>These Paintings are referential to specific “Psychological States of Being” related to; particular times of day, pending weather conditions, and months or seasons of the year.</p>
+        <p>They produce a naturalistic sense of color and light through ongoing physical iteration, by scraping, power sanding, literal movement of pigment from one location on the canvas to another, and the juxtaposed luminosity of in-house mulled paint – either suspended in linseed oil or alkyd resin.</p>
+        <p>These works are life size, each canvases’ physical boundaries are large enough for a person to enter, the mark making gestures are products of the artist’s natural body movement and arm extension – which can touch all areas of the painting with a single lateral step.</p>
+        <p>The creation of form by overlaying different viscosities’ of paint, and then scraping away and sanding down through layers of pigment is unmitigated – with large intervals of a developing composition scraped or sanded down to the surface of the canvas as often as paint is applied with a brush or spread with a spackle knife.</p>
+        <p>Each painting defines its own terms of pictorial logic, fresh canvases begin at the point the last resolved work defined itself, and in turn proceeds through major changes as paint is removed, repositioned or re-mulled with additional ground pigment directly on the canvas.</p>
+        <p>Finished paintings rarely develop sequentially, their final state asserts itself as large areas of the compositions are wiped away, revealing new inter-connections among gestural marks, and the transformation of color within the implied field by newly formed contextual contrasts.</p>
+        <p>These works may be experienced in isolation or placed in inter-active proximity to affect the state of large interior spaces.</p>
     </aside>
+    <div class="home-slider" id="homeSlider">
+      <div class="slide-viewport" id="slideViewport">
+      <div class="slide is-active" data-slide="0" role="group" aria-roledescription="slide" aria-label="Slide 1 of 6: Untitled, 2017, ST017" aria-hidden="false">
+        <div class="slide-stack">
+        <div class="slide-frame">
+          <a href="#works" tabindex="0" aria-label="View Untitled, 2017, ST017 in Selected Works">
+            <picture>
+            <source type="image/webp" srcset="assets/img/slider/01-480.webp 480w, assets/img/slider/01-760.webp 760w, assets/img/slider/01.webp 871w" sizes="(max-width:800px) 100vw, 62vw">
+            <img src="assets/img/slider/01-760.jpg" srcset="assets/img/slider/01-480.jpg 480w, assets/img/slider/01-760.jpg 760w, assets/img/slider/01.jpg 871w" sizes="(max-width:800px) 100vw, 62vw" width="871" height="1009" alt="" fetchpriority="high" decoding="sync">
+          </picture>
+          </a>
+        </div>
+        <figcaption class="slide-cap">
+          <p class="cap-title">Untitled, 2017</p>
+          <p>Oil, alkyd, pigment on canvas</p>
+          <p>59 × 47 inches</p>
+          <p class="cap-ph">[Unique] (ST017)</p>
+        </figcaption>
+        </div>
+      </div>
+      <div class="slide" data-slide="1" role="group" aria-roledescription="slide" aria-label="Slide 2 of 6: Untitled, 1998, ST998_2" aria-hidden="true">
+        <div class="slide-stack">
+        <div class="slide-frame">
+          <a href="#works" tabindex="-1" aria-label="View Untitled, 1998, ST998_2 in Selected Works">
+            <picture>
+            <source type="image/webp" data-srcset="assets/img/slider/02-480.webp 480w, assets/img/slider/02.webp 721w" sizes="(max-width:800px) 100vw, 62vw">
+            <img data-src="assets/img/slider/02.jpg" data-srcset="assets/img/slider/02-480.jpg 480w, assets/img/slider/02.jpg 721w" data-sizes="(max-width:800px) 100vw, 62vw" width="721" height="613" alt="" decoding="async">
+          </picture>
+          </a>
+        </div>
+        <figcaption class="slide-cap">
+          <p class="cap-title">Untitled, 1998</p>
+          <p class="cap-ph">[Medium]</p>
+          <p>73.94 × 63.36 inches</p>
+          <p class="cap-ph">[Unique] (ST998_2)</p>
+        </figcaption>
+        </div>
+      </div>
+      <div class="slide" data-slide="2" role="group" aria-roledescription="slide" aria-label="Slide 3 of 6: Untitled, 2005, ST005" aria-hidden="true">
+        <div class="slide-stack">
+        <div class="slide-frame">
+          <a href="#work-07" tabindex="-1" aria-label="View Untitled, 2005, ST005 in Selected Works">
+            <picture>
+            <source type="image/webp" data-srcset="assets/img/slider/03-480.webp 480w, assets/img/slider/03-760.webp 760w, assets/img/slider/03.webp 1050w" sizes="(max-width:800px) 100vw, 62vw">
+            <img data-src="assets/img/slider/03-760.jpg" data-srcset="assets/img/slider/03-480.jpg 480w, assets/img/slider/03-760.jpg 760w, assets/img/slider/03.jpg 1050w" data-sizes="(max-width:800px) 100vw, 62vw" width="1050" height="712" alt="" decoding="async">
+          </picture>
+          </a>
+        </div>
+        <figcaption class="slide-cap">
+          <p class="cap-title">Untitled, 2005</p>
+          <p>Non-objective; oil, alkyd resin, pigment, pre-mulled paint on linen</p>
+          <p>44 × 62 inches</p>
+          <p class="cap-ph">[Unique] (ST005)</p>
+        </figcaption>
+        </div>
+      </div>
+      <div class="slide" data-slide="3" role="group" aria-roledescription="slide" aria-label="Slide 4 of 6: Untitled, 1992, ST992" aria-hidden="true">
+        <div class="slide-stack">
+        <div class="slide-frame">
+          <a href="#works" tabindex="-1" aria-label="View Untitled, 1992, ST992 in Selected Works">
+            <picture>
+            <source type="image/webp" data-srcset="assets/img/slider/04-480.webp 480w, assets/img/slider/04-760.webp 760w, assets/img/slider/04.webp 911w" sizes="(max-width:800px) 100vw, 62vw">
+            <img data-src="assets/img/slider/04-760.jpg" data-srcset="assets/img/slider/04-480.jpg 480w, assets/img/slider/04-760.jpg 760w, assets/img/slider/04.jpg 911w" data-sizes="(max-width:800px) 100vw, 62vw" width="911" height="1050" alt="" decoding="async">
+          </picture>
+          </a>
+        </div>
+        <figcaption class="slide-cap">
+          <p class="cap-title">Untitled, 1992</p>
+          <p>Non-objective; oil, alkyd resin, pigment, pre-mulled paint on linen</p>
+          <p>49 × 42.5 inches</p>
+          <p class="cap-ph">[Unique] (ST992)</p>
+        </figcaption>
+        </div>
+      </div>
+      <div class="slide" data-slide="4" role="group" aria-roledescription="slide" aria-label="Slide 5 of 6: Untitled, 2022, MS148" aria-hidden="true">
+        <div class="slide-stack">
+        <div class="slide-frame">
+          <a href="#work-03" tabindex="-1" aria-label="View Untitled, 2022, MS148 in Selected Works">
+            <picture>
+            <source type="image/webp" data-srcset="assets/img/slider/05-480.webp 480w, assets/img/slider/05-760.webp 760w, assets/img/slider/05.webp 894w" sizes="(max-width:800px) 100vw, 62vw">
+            <img data-src="assets/img/slider/05-760.jpg" data-srcset="assets/img/slider/05-480.jpg 480w, assets/img/slider/05-760.jpg 760w, assets/img/slider/05.jpg 894w" data-sizes="(max-width:800px) 100vw, 62vw" width="894" height="1050" alt="" decoding="async">
+          </picture>
+          </a>
+        </div>
+        <figcaption class="slide-cap">
+          <p class="cap-title">Untitled, 2022</p>
+          <p>Non-objective; oil, alkyd resin, pigment, pre-mulled paint on linen</p>
+          <p>57 × 49 inches</p>
+          <p class="cap-ph">[Unique] (MS148)</p>
+        </figcaption>
+        </div>
+      </div>
+      <div class="slide" data-slide="5" role="group" aria-roledescription="slide" aria-label="Slide 6 of 6: Untitled, 2023, MS112" aria-hidden="true">
+        <div class="slide-stack">
+        <div class="slide-frame">
+          <a href="#works" tabindex="-1" aria-label="View Untitled, 2023, MS112 in Selected Works">
+            <picture>
+            <source type="image/webp" data-srcset="assets/img/slider/06-480.webp 480w, assets/img/slider/06-760.webp 760w, assets/img/slider/06.webp 1050w" sizes="(max-width:800px) 100vw, 62vw">
+            <img data-src="assets/img/slider/06-760.jpg" data-srcset="assets/img/slider/06-480.jpg 480w, assets/img/slider/06-760.jpg 760w, assets/img/slider/06.jpg 1050w" data-sizes="(max-width:800px) 100vw, 62vw" width="1050" height="920" alt="" decoding="async">
+          </picture>
+          </a>
+        </div>
+        <figcaption class="slide-cap">
+          <p class="cap-title">Untitled, 2023</p>
+          <p>Oil, alkyd resin, pigment, pre-mulled paint on linen</p>
+          <p>63 × 75 inches</p>
+          <p class="cap-ph">[Unique] (MS112)</p>
+        </figcaption>
+        </div>
+      </div>
+            </div>
+      <div class="slider-controls">
+        <button type="button" class="slide-btn" id="slidePrev" aria-label="Previous painting">
+          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M10 3L5 8l5 5"/></svg>
+        </button>
+        <div class="slide-dots" role="group" aria-label="Featured paintings">
+          <button type="button" class="slide-dot" data-slide="0" aria-current="true" aria-label="Show Untitled, 2017, ST017"></button>          <button type="button" class="slide-dot" data-slide="1" aria-label="Show Untitled, 1998, ST998_2"></button>          <button type="button" class="slide-dot" data-slide="2" aria-label="Show Untitled, 2005, ST005"></button>          <button type="button" class="slide-dot" data-slide="3" aria-label="Show Untitled, 1992, ST992"></button>          <button type="button" class="slide-dot" data-slide="4" aria-label="Show Untitled, 2022, MS148"></button>          <button type="button" class="slide-dot" data-slide="5" aria-label="Show Untitled, 2023, MS112"></button>
+        </div>
+        <button type="button" class="slide-btn" id="slideNext" aria-label="Next painting">
+          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M6 3l5 5-5 5"/></svg>
+        </button>
+      </div>
+    </div>
+    
   </div>
 </section>
 
 <main id="main" tabindex="-1">
-  <svg class="svg-divider" viewBox="0 0 1200 24" preserveAspectRatio="none" aria-hidden="true">
-    <path d="M0 12 H584 M616 12 H1200"/>
-    <polygon points="600,4 608,12 600,20 592,12"/>
-  </svg>
+  <div class="home-bridge" aria-hidden="true">
+    <svg class="svg-divider" viewBox="0 0 1200 24" preserveAspectRatio="none">
+      <path d="M0 12 H584 M616 12 H1200"/>
+      <polygon points="600,4 608,12 600,20 592,12"/>
+    </svg>
+  </div>
 
-  <section class="sec" id="statement" aria-labelledby="stmtHeading">
-    <div class="wrap">
-      <div class="stmt-grid">
-        <div class="stmt-rail" data-reveal>
-          <p class="sec-kicker">01 / Statement</p>
-          <h2 class="sec-title" id="stmtHeading">Psychological states of being.</h2>
-          <ul class="facts">
-            <li><b>Subject</b><span>Psychological states of being</span></li>
-            <li><b>Tied to</b><span>Time of day, weather, season</span></li>
-            <li><b>Medium</b><span>Oil, resin, pigment on linen</span></li>
-            <li><b>Scale</b><span>Life-size, large enough to enter</span></li>
-            <li><b>Studio</b><span>Mana Contemporary, 888 Newark Ave, Studio B76, Jersey City, NJ</span></li>
-          </ul>
-        </div>
-        <div class="stmt-prose" data-reveal>
-          <p>The paintings refer to psychological states of being, and those states follow time of day, weather and season.</p>
-          <p>Saltz builds color and light by repetition. He scrapes, power sands and moves pigment across the surface. The paint is mulled in his own studio and suspended in linseed oil or alkyd resin.</p>
-          <p>The works are made at the scale of a person, big enough to step into. Finished paintings rarely come out in sequence. They can hang alone, or in groups that change how a room feels.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <svg class="svg-divider" viewBox="0 0 1200 24" preserveAspectRatio="none" aria-hidden="true">
-    <path d="M0 12 H584 M616 12 H1200"/>
-    <polygon points="600,4 608,12 600,20 592,12"/>
-  </svg>
   <section class="sec" id="works" aria-labelledby="worksHeading">
     <div class="wrap">
       <div class="works-head" data-reveal>
         <div>
-          <p class="sec-kicker">02 / Selected Works</p>
+          <p class="sec-kicker">01 / Selected Works</p>
           <h2 class="sec-title" id="worksHeading">Selected works</h2>
           <p class="sec-lede">Select any painting to inspect the scraped surface at 2.2x magnification. Proportional wall view draws listed works to one physical scale beside a 6-foot (72 in) human height line.</p>
         </div>
@@ -1100,7 +1191,7 @@ body.lb-open{overflow:hidden}
   <section class="sec sec-panel" id="catalog" aria-labelledby="catHeading">
     <div class="wrap">
       <div data-reveal>
-        <p class="sec-kicker">03 / Catalog</p>
+        <p class="sec-kicker">02 / Catalog</p>
         <h2 class="sec-title" id="catHeading">Catalog</h2>
         <p class="sec-lede">Complete ledger of the twenty-four works shown above. Select any row to open the painting.</p>
       </div>
@@ -1154,7 +1245,7 @@ body.lb-open{overflow:hidden}
     <div class="wrap">
       <div class="resume-head" data-reveal>
         <div>
-          <p class="sec-kicker">04 / Curriculum Vitae</p>
+          <p class="sec-kicker">03 / Curriculum Vitae</p>
           <h2 class="sec-title" id="resumeHeading">Resume</h2>
         </div>
         <div class="actions">
@@ -1192,7 +1283,7 @@ body.lb-open{overflow:hidden}
             </picture>
             <figcaption>Untitled, 2022 · MS146 · Oil on linen</figcaption>
           </figure>
-          <p class="sec-kicker">05 / Studio Visit &amp; Inquiry</p>
+          <p class="sec-kicker">04 / Studio Visit &amp; Inquiry</p>
           <h2 class="sec-title" id="contactHeading">Visit Studio B76 at Mana Contemporary.</h2>
           <p class="sec-lede">Studio visits, curatorial inquiries, and available works are arranged directly by appointment.</p>
 
@@ -1284,313 +1375,200 @@ body.lb-open{overflow:hidden}
   const topbar = document.getElementById('topbar');
   function updateTopbar(){
     const scrolled = window.scrollY > 36;
-    if(topbar.classList.contains('scrolled') !== scrolled){
-      topbar.classList.toggle('scrolled', scrolled);
-    }
+    topbar.classList.toggle('scrolled', scrolled);
+    const home = document.getElementById('top');
+    const onHome = !!(home && home.getBoundingClientRect().bottom > (topbar.offsetHeight || 64));
+    topbar.classList.toggle('is-light', onHome);
   }
   window.addEventListener('scroll', updateTopbar, {passive:true});
+  window.addEventListener('resize', updateTopbar, {passive:true});
   updateTopbar();
 
-  function rng(seed){
-    let s = seed >>> 0;
-    return () => (s = (s * 1664525 + 1013904223) >>> 0) / 4294967296;
-  }
-  document.querySelectorAll('.split-text').forEach((el, bIdx) => {
-    const mode = el.dataset.split || 'words';
-    const text = el.textContent.trim();
-    const rand = rng(9137 + bIdx * 101);
-    el.textContent = '';
-    const sr = document.createElement('span');
-    sr.className = 'sr-only';
-    sr.textContent = text;
-    const vis = document.createElement('span');
-    vis.setAttribute('aria-hidden', 'true');
-
-    const words = text.split(/\s+/);
-    if(mode === 'words'){
-      words.forEach((word, wi) => {
-        const w = document.createElement('span');
-        w.className = 'w';
-        w.style.setProperty('--th', (wi / Math.max(1, words.length) * 0.44).toFixed(3));
-        w.textContent = word;
-        vis.appendChild(w);
-        if(wi < words.length - 1){
-          const sp = document.createElement('span');
-          sp.className = 'sp';
-          sp.textContent = ' ';
-          vis.appendChild(sp);
-        }
-      });
-    }else{
-      const totalChars = text.replace(/\s+/g, '').length;
-      let ci = 0;
-      words.forEach((word, wi) => {
-        const w = document.createElement('span');
-        w.className = 'w';
-        for(let j = 0; j < word.length; j++){
-          const c = document.createElement('span');
-          c.className = 'c';
-          const th = (ci / Math.max(1, totalChars)) * 0.45 + rand() * 0.05;
-          c.style.setProperty('--th', th.toFixed(3));
-          c.style.setProperty('--jx', ((ci % 2 === 0 ? 1 : -1) * (12 + rand() * 14)).toFixed(1) + 'px');
-          c.textContent = word[j];
-          w.appendChild(c);
-          ci++;
-        }
-        vis.appendChild(w);
-        if(wi < words.length - 1){
-          const sp = document.createElement('span');
-          sp.className = 'sp';
-          sp.textContent = ' ';
-          vis.appendChild(sp);
-        }
-      });
+  const navToggle = document.getElementById('navToggle');
+  const siteNav = document.getElementById('siteNav');
+  function setNavOpen(open){
+    topbar.classList.toggle('nav-open', open);
+    if(navToggle){
+      navToggle.setAttribute('aria-expanded', String(open));
+      navToggle.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
     }
-    el.appendChild(sr);
-    el.appendChild(vis);
-  });
-
-  const heroEl = document.getElementById('top');
-  const mqReduced = window.matchMedia('(prefers-reduced-motion: reduce)');
-  const mqCoarse = window.matchMedia('(pointer: coarse)');
-  const mqNarrow = window.matchMedia('(max-width: 768px)');
-  let heroFailed = false;
-
-  function shouldBeStatic(){
-    const saveData = !!(navigator.connection && navigator.connection.saveData);
-    const lowMem = typeof navigator.deviceMemory === 'number' && navigator.deviceMemory <= 2;
-    return mqReduced.matches || mqCoarse.matches || mqNarrow.matches || saveData || lowMem || heroFailed;
   }
-
-  const layers = [...document.querySelectorAll('.hero-layer')];
-  const bands = [...document.querySelectorAll('.band')].map(el => ({
-    el,
-    a: parseFloat(el.dataset.a),
-    b: parseFloat(el.dataset.b),
-    isFirst: el.dataset.band === '0',
-    isLast: el.dataset.band === '3',
-    lastOp: -1,
-    lastK: -1,
-    lastActive: null
-  }));
-  const dots = [...document.querySelectorAll('.spine-dot')];
-  const spineReadout = document.getElementById('spineReadout');
-  const scrollCue = document.getElementById('scrollCue');
-  const bandLabels = ['01 / 04 · MS148', '02 / 04 · MS097', '03 / 04 · 2005', '04 / 04 · MS146'];
-
-  const layerState = layers.map(() => ({op:-1, tf:''}));
-  let target = 0, shown = 0, rafId = null, lastTick = 0, heroOnScreen = true;
-  let loadK = 0, loadRaf = null, loadStart = 0;
-  let lastLabel = '', lastLabelAt = 0, lastDotIdx = -1, cueHidden = null;
-
-  const clamp = (v, lo, hi) => Math.min(hi, Math.max(lo, v));
-  const smoothstep = (p, e0, e1) => {
-    if(e1 <= e0) return p >= e1 ? 1 : 0;
-    const t = clamp((p - e0) / (e1 - e0), 0, 1);
-    return t * t * (3 - 2 * t);
-  };
-
-  function heroProgress(){
-    const rect = heroEl.getBoundingClientRect();
-    const range = heroEl.offsetHeight - window.innerHeight;
-    if(range <= 1) return 0;
-    return clamp(-rect.top / range, 0, 1);
+  if(navToggle){
+    navToggle.addEventListener('click', () => setNavOpen(!topbar.classList.contains('nav-open')));
   }
-
-  function paintHero(p, now){
-    const spans = [
-      {in0:0, in1:0, out0:0.21, out1:0.26, s0:1.04, s1:1.13, x0:0, x1:-0.8, y0:0, y1:-1.6},
-      {in0:0.21, in1:0.26, out0:0.46, out1:0.51, s0:1.06, s1:1.12, x0:0.8, x1:-0.8, y0:2.2, y1:-2.4},
-      {in0:0.46, in1:0.51, out0:0.71, out1:0.76, s0:1.07, s1:1.11, x0:2.4, x1:-2.4, y0:0, y1:0},
-      {in0:0.71, in1:0.76, out0:2, out1:2, s0:1.10, s1:1.00, x0:0, x1:0, y0:1.4, y1:0}
-    ];
-    for(let i = 0; i < layers.length; i++){
-      const sp = spans[i];
-      const fadeIn = sp.in1 > sp.in0 ? smoothstep(p, sp.in0, sp.in1) : 1;
-      const fadeOut = sp.out1 > sp.out0 && sp.out0 <= 1 ? (1 - smoothstep(p, sp.out0, sp.out1)) : 1;
-      const op = Number((fadeIn * fadeOut).toFixed(3));
-
-      const segStart = i === 0 ? 0 : sp.in0;
-      const segEnd = sp.out1 <= 1 ? sp.out1 : 1;
-      const t = clamp((p - segStart) / Math.max(0.01, segEnd - segStart), 0, 1);
-      const sc = (sp.s0 + (sp.s1 - sp.s0) * t).toFixed(4);
-      const tx = (sp.x0 + (sp.x1 - sp.x0) * t).toFixed(3);
-      const ty = (sp.y0 + (sp.y1 - sp.y0) * t).toFixed(3);
-      const tf = op > 0.002 ? `translate3d(${tx}%,${ty}%,0) scale(${sc})` : '';
-
-      if(Math.abs(op - layerState[i].op) >= 0.004 || (op === 0 && layerState[i].op !== 0) || (op === 1 && layerState[i].op !== 1)){
-        layerState[i].op = op;
-        layers[i].style.opacity = op;
-      }
-      if(tf && tf !== layerState[i].tf){
-        layerState[i].tf = tf;
-        layers[i].style.transform = tf;
-      }
-    }
-
-    let activeIdx = 0, bestOp = -1;
-    for(let i = 0; i < bands.length; i++){
-      const b = bands[i];
-      const f = Math.min(0.02, (b.b - b.a) / 3);
-      const fadeIn = b.isFirst ? 1 : smoothstep(p, b.a, b.a + f);
-      const fadeOut = b.isLast ? 1 : (1 - smoothstep(p, b.b - f, b.b));
-      const op = Number((fadeIn * fadeOut).toFixed(3));
-      const scrollK = clamp((p - b.a) / Math.min(0.025, (b.b - b.a) * 0.35), 0, 1);
-      const k = b.isFirst ? Math.max(scrollK, loadK) : scrollK;
-
-      if(op > bestOp){ bestOp = op; activeIdx = i; }
-
-      if(Math.abs(op - b.lastOp) >= 0.005 || (op === 0 && b.lastOp !== 0) || (op === 1 && b.lastOp !== 1)){
-        b.lastOp = op;
-        b.el.style.opacity = op;
-      }
-      if(Math.abs(k - b.lastK) >= 0.008 || (k === 1 && b.lastK !== 1) || (k === 0 && b.lastK !== 0)){
-        b.lastK = k;
-        b.el.style.setProperty('--k', k.toFixed(3));
-      }
-      const isAct = op > 0.5;
-      if(isAct !== b.lastActive){
-        b.lastActive = isAct;
-        b.el.classList.toggle('is-active', isAct);
-      }
-    }
-
-    layers.forEach((ly, i) => {
-      const isActiveLayer = i === activeIdx;
-      ly.style.pointerEvents = isActiveLayer ? 'auto' : 'none';
-      ly.tabIndex = isActiveLayer ? 0 : -1;
-      ly.setAttribute('aria-hidden', String(!isActiveLayer));
+  if(siteNav){
+    siteNav.addEventListener('click', e => {
+      if(e.target.closest('a')) setNavOpen(false);
     });
-
-    if(activeIdx !== lastDotIdx){
-      lastDotIdx = activeIdx;
-      dots.forEach((d, di) => d.classList.toggle('active', di === activeIdx));
-    }
-    const nextLbl = bandLabels[activeIdx];
-    if(nextLbl !== lastLabel && (now - lastLabelAt >= 100 || lastLabel === '')){
-      lastLabel = nextLbl;
-      lastLabelAt = now;
-      spineReadout.textContent = nextLbl;
-    }
-    const hideCue = p > 0.06;
-    if(hideCue !== cueHidden){
-      cueHidden = hideCue;
-      scrollCue.style.opacity = hideCue ? '0' : '1';
-    }
   }
-
-  function tick(now){
-    if(shouldBeStatic()){ rafId = null; lastTick = 0; return; }
-    const dt = Math.min(100, now - (lastTick || now));
-    lastTick = now;
-    const k = 0.18;
-    shown += (target - shown) * (1 - Math.pow(1 - k, dt / 16.667));
-    if(Math.abs(target - shown) < 0.0004 && loadK >= 1){
-      shown = target;
-      rafId = null;
-      lastTick = 0;
-    }else{
-      rafId = requestAnimationFrame(tick);
-    }
-    paintHero(shown, now);
-  }
-
-  function kickHero(){
-    if(shouldBeStatic()) return;
-    if(rafId === null && heroOnScreen){
-      rafId = requestAnimationFrame(tick);
-    }
-  }
-
-  function startLoadRamp(){
-    if(shouldBeStatic() || loadK >= 1) return;
-    loadStart = 0;
-    function stepLoad(now){
-      if(shouldBeStatic()){ loadRaf = null; return; }
-      if(!loadStart) loadStart = now;
-      loadK = clamp((now - loadStart) / 680, 0, 1);
-      paintHero(shown, now);
-      if(loadK < 1){
-        loadRaf = requestAnimationFrame(stepLoad);
-      }else{
-        loadRaf = null;
-      }
-    }
-    loadRaf = requestAnimationFrame(stepLoad);
-  }
-
-  function applyHeroMode(){
-    const isStatic = shouldBeStatic();
-    heroEl.classList.toggle('is-static', isStatic);
-    if(isStatic){
-      layers.forEach((ly, i) => {
-        ly.style.pointerEvents = i === 0 ? 'auto' : 'none';
-        ly.tabIndex = i === 0 ? 0 : -1;
-        ly.setAttribute('aria-hidden', String(i !== 0));
-      });
-      if(rafId !== null){ cancelAnimationFrame(rafId); rafId = null; lastTick = 0; }
-      if(loadRaf !== null){ cancelAnimationFrame(loadRaf); loadRaf = null; }
-      loadK = 1;
-      document.querySelectorAll('.svg-divider, .human-gauge, [data-reveal]').forEach(el => {
-        el.classList.add('drawn', 'in');
-      });
-    }else{
-      layers.forEach(ly => {
-        const src = ly.querySelector('source[data-srcset]');
-        const im = ly.querySelector('img[data-src]');
-        if(src && !src.srcset){ src.srcset = src.dataset.srcset; }
-        if(im && !im.getAttribute('src')){ im.src = im.dataset.src; }
-      });
-      target = heroProgress();
-      shown = target;
-      paintHero(shown, performance.now());
-      if(loadK < 1) startLoadRamp();
-    }
-  }
-
-  window.addEventListener('scroll', () => {
-    if(shouldBeStatic()) return;
-    target = heroProgress();
-    kickHero();
-  }, {passive:true});
-
+  window.addEventListener('keydown', e => {
+    if(e.key === 'Escape') setNavOpen(false);
+  });
   window.addEventListener('resize', () => {
-    if(!shouldBeStatic()){
-      target = heroProgress();
-      shown = target;
-      paintHero(shown, performance.now());
+    if(window.innerWidth > 640) setNavOpen(false);
+  });
+
+  const mqReduced = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const clamp = (v, lo, hi) => Math.min(hi, Math.max(lo, v));
+
+  (function initHomeSlider(){
+    const root = document.getElementById('homeSlider');
+    if(!root) return;
+    const slides = [...root.querySelectorAll('.slide')];
+    const dots = [...root.querySelectorAll('.slide-dot')];
+    const prevBtn = document.getElementById('slidePrev');
+    const nextBtn = document.getElementById('slideNext');
+    const lb = document.getElementById('lb');
+    let index = 0;
+    let timer = null;
+    const DWELL = 7000;
+    const reduce = () => mqReduced.matches;
+    const stmt = document.querySelector('.home-statement');
+    const viewport = document.getElementById('slideViewport');
+
+    function syncChrome(){
+      if(!stmt) return;
+      const can = stmt.scrollHeight > stmt.clientHeight + 2;
+      stmt.classList.toggle('is-scrollable', can);
+      stmt.classList.toggle('at-end', !can || stmt.scrollTop + stmt.clientHeight >= stmt.scrollHeight - 2);
     }
-  }, {passive:true});
 
-  dots.forEach(dot => {
-    dot.addEventListener('click', () => {
-      if(shouldBeStatic()) return;
-      const p = parseFloat(dot.dataset.jump);
-      const range = heroEl.offsetHeight - window.innerHeight;
-      const topY = heroEl.offsetTop + p * range;
-      window.scrollTo({top: topY, behavior:'smooth'});
+    function slideHeight(sl){
+      if(!viewport || !sl) return 0;
+      const img = sl.querySelector('img');
+      const cap = sl.querySelector('.slide-cap');
+      const w = viewport.clientWidth;
+      const nw = (img && (img.naturalWidth || +img.getAttribute('width'))) || 1;
+      const nh = (img && (img.naturalHeight || +img.getAttribute('height'))) || 1;
+      const imgH = w * (nh / nw);
+      const capH = cap ? cap.offsetHeight : 0;
+      return Math.round(imgH + capH);
+    }
+
+    function syncHeight(){
+      if(!viewport) return;
+      const h = slideHeight(slides[index]);
+      if(h > 0) viewport.style.height = h + 'px';
+    }
+
+    function hydrate(i){
+      const slide = slides[i];
+      if(!slide) return;
+      slide.querySelectorAll('source[data-srcset]').forEach(s => {
+        if(!s.getAttribute('srcset')){
+          s.setAttribute('srcset', s.dataset.srcset);
+          s.removeAttribute('data-srcset');
+        }
+      });
+      slide.querySelectorAll('img[data-src]').forEach(img => {
+        if(!img.getAttribute('src')){
+          img.setAttribute('src', img.dataset.src);
+          img.removeAttribute('data-src');
+        }
+        if(img.dataset.srcset && !img.getAttribute('srcset')){
+          img.setAttribute('srcset', img.dataset.srcset);
+          img.removeAttribute('data-srcset');
+        }
+        if(img.dataset.sizes && !img.getAttribute('sizes')){
+          img.setAttribute('sizes', img.dataset.sizes);
+          img.removeAttribute('data-sizes');
+        }
+      });
+    }
+
+    function show(i, opts){
+      const next = (i + slides.length) % slides.length;
+      if(next === index && slides[next].classList.contains('is-active') && !(opts && opts.force)) return;
+      index = next;
+      hydrate(index);
+      hydrate((index + 1) % slides.length);
+      slides.forEach((sl, n) => {
+        const on = n === index;
+        sl.classList.toggle('is-active', on);
+        sl.setAttribute('aria-hidden', String(!on));
+        const link = sl.querySelector('a');
+        if(link) link.tabIndex = on ? 0 : -1;
+      });
+      dots.forEach((d, n) => {
+        if(n === index) d.setAttribute('aria-current', 'true');
+        else d.removeAttribute('aria-current');
+      });
+      syncHeight();
+      requestAnimationFrame(() => {
+        syncHeight();
+        const imgEl = slides[index].querySelector('img');
+        const topbarH = (document.getElementById('topbar') && document.getElementById('topbar').offsetHeight) || 64;
+        if(imgEl){
+          const top = imgEl.getBoundingClientRect().top;
+          if(top < topbarH - 2){
+            window.scrollTo({ top: Math.max(0, window.scrollY + top - topbarH), behavior: 'auto' });
+          }
+        }
+        syncChrome();
+        if(typeof updateTopbar === 'function') updateTopbar();
+      });
+    }
+
+    function play(){
+      stop();
+      if(reduce() || slides.length < 2) return;
+      timer = setInterval(() => show(index + 1), DWELL);
+    }
+    function stop(){
+      if(timer){ clearInterval(timer); timer = null; }
+    }
+
+    window.addEventListener('resize', () => { syncHeight(); syncChrome(); }, {passive:true});
+    if(stmt){
+      stmt.tabIndex = 0;
+      stmt.addEventListener('scroll', () => {
+        stmt.classList.toggle('at-end', stmt.scrollTop + stmt.clientHeight >= stmt.scrollHeight - 2);
+      }, {passive:true});
+    }
+    prevBtn.addEventListener('click', () => { show(index - 1); play(); });
+    nextBtn.addEventListener('click', () => { show(index + 1); play(); });
+    dots.forEach((d, n) => d.addEventListener('click', () => { show(n); play(); }));
+
+    root.addEventListener('mouseenter', stop);
+    root.addEventListener('mouseleave', play);
+    root.addEventListener('focusin', stop);
+    root.addEventListener('focusout', e => {
+      if(!root.contains(e.relatedTarget)) play();
     });
-  });
 
-  if('IntersectionObserver' in window){
-    const heroObs = new IntersectionObserver(entries => {
-      heroOnScreen = entries[0].isIntersecting;
-      if(heroOnScreen && !shouldBeStatic()){
-        target = heroProgress();
-        kickHero();
-      }
-    }, {threshold:0});
-    heroObs.observe(heroEl);
-  }
+    document.addEventListener('keydown', e => {
+      if(lb && lb.classList.contains('open')) return;
+      const tag = (e.target && e.target.tagName) || '';
+      if(tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT' || (e.target && e.target.isContentEditable)) return;
+      const home = document.getElementById('top');
+      const r = home.getBoundingClientRect();
+      if(r.bottom < 80 || r.top > window.innerHeight * 0.6) return;
+      if(e.key === 'ArrowRight'){ e.preventDefault(); show(index + 1); play(); }
+      else if(e.key === 'ArrowLeft'){ e.preventDefault(); show(index - 1); play(); }
+    });
 
-  document.querySelectorAll('.hero-layer img').forEach(img => {
-    img.addEventListener('error', () => { heroFailed = true; applyHeroMode(); }, {once:true});
-  });
+    if(mqReduced.addEventListener){
+      mqReduced.addEventListener('change', () => {
+        if(reduce()){ stop(); show(0, {force:true}); }
+        else play();
+      });
+    }
 
-  [mqReduced, mqCoarse, mqNarrow].forEach(mq => {
-    if(mq.addEventListener) mq.addEventListener('change', applyHeroMode);
-  });
-  applyHeroMode();
+    hydrate(0);
+    hydrate(1);
+    show(0, {force:true});
+    slides.forEach(sl => {
+      sl.querySelectorAll('img').forEach(img => {
+        const onReady = () => { syncHeight(); syncChrome(); };
+        if(img.complete) onReady();
+        else img.addEventListener('load', onReady, {once:false});
+      });
+    });
+    /* Start the 7s dwell only after load so LCP can settle on slide 1 */
+    function startAutoplay(){ play(); }
+    if(document.readyState === 'complete') startAutoplay();
+    else window.addEventListener('load', startAutoplay, {once:true});
+  })();
 
   const animTargets = document.querySelectorAll('.svg-divider, .human-gauge, [data-reveal]');
   if('IntersectionObserver' in window && !mqReduced.matches){
